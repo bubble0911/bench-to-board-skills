@@ -1,0 +1,1829 @@
+{
+  "schema": 1,
+  "profiles": {
+    "start": "第一次接手／读工程",
+    "easyeda": "嘉立创原生图纸（桌面+Connector 路线）",
+    "easyeda-api": "已有 EasyEDA API 网关的旧工程",
+    "easyeda-file": "离线解析或生成 EasyEDA Pro 文件",
+    "kicad": "KiCad 原理图、PCB 与制造输出",
+    "sim": "电路仿真与模型",
+    "parts": "选型、询价与 SMT",
+    "firmware": "ESP32-S3 编译和有线维护",
+    "bench": "台架 USB/BLE、诊断及更新",
+    "web": "电脑／手机量测台",
+    "data": "阻抗标定、DRT 与 SOH",
+    "fixture": "可打印夹具与结构",
+    "handoff": "图表、可编辑文档与交接"
+  },
+  "items": [
+    {
+      "id": "python",
+      "name": "Python 3.9+",
+      "kind": "运行时",
+      "profiles": [
+        "start",
+        "easyeda-file",
+        "parts",
+        "data",
+        "bench",
+        "firmware",
+        "web",
+        "fixture",
+        "handoff"
+      ],
+      "probe": "python",
+      "url": "https://www.python.org/downloads/",
+      "install": "使用项目已有解释器；ESP-IDF 走它的导出环境，数据分析另建 venv。",
+      "check": "打印 sys.executable 与版本；本仓库示例只需标准库。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": []
+    },
+    {
+      "id": "git",
+      "name": "Git",
+      "kind": "CLI",
+      "profiles": [
+        "start",
+        "kicad",
+        "firmware",
+        "web"
+      ],
+      "probe": "exe:git",
+      "url": "https://git-scm.com/downloads",
+      "install": "取版本库时安装；只读教材可直接下载 ZIP。",
+      "check": "git --version；核对工程根与实际提交。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "rg",
+      "name": "ripgrep",
+      "kind": "CLI",
+      "profiles": [
+        "start",
+        "handoff"
+      ],
+      "probe": "exe:rg",
+      "url": "https://github.com/BurntSushi/ripgrep/releases",
+      "install": "大型历史记录检索选用；也可用 PowerShell Select-String。",
+      "check": "rg --version；在一份测试文本中找已知网名。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "gh",
+      "name": "GitHub CLI",
+      "kind": "CLI",
+      "profiles": [
+        "handoff"
+      ],
+      "probe": "exe:gh",
+      "url": "https://cli.github.com/",
+      "install": "只有发布、Release 或 PR 才需要；普通读仓无需登录。",
+      "check": "gh --version；版本检查不发布。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "powershell",
+      "name": "PowerShell",
+      "kind": "脚本环境",
+      "profiles": [
+        "start",
+        "easyeda",
+        "firmware",
+        "bench"
+      ],
+      "probe": "exe:pwsh|powershell",
+      "url": "https://learn.microsoft.com/powershell/scripting/install/installing-powershell",
+      "install": "仅当复用 .ps1 时需要；Windows 自带 Windows PowerShell 或装 PowerShell 7。",
+      "check": "查看 $PSVersionTable；保留项目脚本对版本和编码的约定。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "easyeda-pro",
+      "name": "嘉立创 EDA 专业版 / EasyEDA Pro",
+      "kind": "原生软件",
+      "profiles": [
+        "easyeda",
+        "easyeda-api",
+        "easyeda-file"
+      ],
+      "probe": "exe:lceda-pro|easyeda-pro",
+      "url": "https://pro.lceda.cn/",
+      "install": "用专业版而非标准版，和工程格式、扩展版本配套。",
+      "check": "在副本中冷开真实图页，在原生界面导出网表；仅找到 EXE 不等于图纸能打开。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": [
+        "lceda-pro/lceda-pro.exe",
+        "EasyEDA Pro/easyeda-pro.exe"
+      ]
+    },
+    {
+      "id": "agent-cli",
+      "name": "easyeda CLI ＋ daemon",
+      "kind": "社区 CLI",
+      "profiles": [
+        "easyeda"
+      ],
+      "probe": "exe:easyeda",
+      "url": "https://github.com/zhoushoujianwork/easyeda-agent",
+      "install": "从仓库 Releases / quick-start 装匹配 CLI；第三方 easyeda 并非厂商 easyeda-pro。",
+      "check": "easyeda --version、--help；在示例工程读元件/端点，再核原生导出。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": []
+    },
+    {
+      "id": "agent-ext",
+      "name": "EDA Agent Connector (.eext)",
+      "kind": "桌面扩展",
+      "profiles": [
+        "easyeda"
+      ],
+      "probe": "manual",
+      "url": "https://github.com/zhoushoujianwork/easyeda-agent/blob/main/docs/quick-start.md",
+      "install": "在专业版扩展管理器装与 CLI/daemon 匹配的包；只连接自己的测试项目。",
+      "check": "桌面扩展在线且 CLI 的只读请求返回正确工程和图页。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": []
+    },
+    {
+      "id": "vendor-cli",
+      "name": "easyeda-pro 厂商命令行",
+      "kind": "原生 CLI",
+      "profiles": [
+        "easyeda",
+        "easyeda-api"
+      ],
+      "probe": "manual",
+      "url": "https://prodocs.easyeda.com/en/api/guide/cli.html",
+      "install": "看当前安装版是否提供需要的厂商子命令；不要把桌面 EXE 当作社区 daemon。",
+      "check": "以该版帮助中的子命令读一个测试工程。",
+      "history": "官方资料补充；不是历史每一版都使用",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "node",
+      "name": "Node.js / npm",
+      "kind": "运行时",
+      "profiles": [
+        "easyeda-api",
+        "web"
+      ],
+      "probe": "exe:node",
+      "url": "https://nodejs.org/en/download",
+      "install": "按项目 package.json 与锁文件选 LTS；旧 API 网关按该发行版要求。",
+      "check": "node --version 和 npm --version；本地测试页用开发服务器打开。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": []
+    },
+    {
+      "id": "api-bridge",
+      "name": "EasyEDA API 网关 / 桌面扩展",
+      "kind": "原生桥接",
+      "profiles": [
+        "easyeda-api"
+      ],
+      "probe": "manual",
+      "url": "https://github.com/easyeda/easyeda-api-skill",
+      "install": "按对应提交的说明安装桌面桥与 Node 依赖；旧项目曾用 npm run server，先看该版 scripts。默认不同时跑两套桥。",
+      "check": "在原生桌面副本读取一个已知物理管脚，冷开复核。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": []
+    },
+    {
+      "id": "kicad-app",
+      "name": "KiCad（项目原生大版本）＋ kicad-cli",
+      "kind": "EDA 软件/CLI",
+      "profiles": [
+        "kicad"
+      ],
+      "probe": "exe:kicad-cli",
+      "url": "https://www.kicad.org/download/",
+      "install": "历史四通道用 KiCad 10；使用同一套符号、封装库和 CLI；不要让新版覆写唯一工程。",
+      "check": "kicad-cli version；sch export netlist 与 sch erc 指向独立输出，再逐芯片比物理端点。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": [
+        "KiCad/*/bin/kicad-cli.exe"
+      ]
+    },
+    {
+      "id": "gerbview",
+      "name": "GerbView 与 KiCad 库",
+      "kind": "制造复核",
+      "profiles": [
+        "kicad"
+      ],
+      "probe": "exe:gerbview",
+      "url": "https://docs.kicad.org/",
+      "install": "随 KiCad 安装 GerbView、符号、封装；需要 3D 对结构时才装相应 3D 库。",
+      "check": "从交付压缩包重开铜层、钻孔、阻焊及板框。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": [
+        "KiCad/*/bin/gerbview.exe"
+      ]
+    },
+    {
+      "id": "pcbnew",
+      "name": "pcbnew / KiCad 自带 Python",
+      "kind": "布局布线脚本",
+      "profiles": [
+        "kicad"
+      ],
+      "probe": "manual",
+      "url": "https://dev-docs.kicad.org/en/apis-and-binding/",
+      "install": "若旧脚本 import pcbnew，使用与原生 KiCad 匹配的内置 Python/绑定，不从同名 PyPI 包推断可用。",
+      "check": "在工程副本读板，比较网数、层栈及 footprint UUID。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "ltspice",
+      "name": "LTspice",
+      "kind": "SPICE 软件/批处理",
+      "profiles": [
+        "sim"
+      ],
+      "probe": "exe:LTspice|XVIIx64",
+      "url": "https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html",
+      "install": "装原厂 Windows 桌面版；历史采用 LTspice -b 与独立目录。",
+      "check": "用已知 RC 网络批跑，再核实际工程的 .log 和 .meas；理想 RC 不能签核功放环路。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": [
+        "ADI/LTspice/LTspice.exe",
+        "LTC/LTspiceXVII/XVIIx64.exe"
+      ]
+    },
+    {
+      "id": "model-lib",
+      "name": "TI / ADI 器件原厂 SPICE 模型",
+      "kind": "模型文件",
+      "profiles": [
+        "sim"
+      ],
+      "probe": "manual",
+      "url": "https://www.ti.com/product/OPA564",
+      "install": "按具体 MPN 和模型方言下载；例 OPA564 与 OPAx189，核 .SUBCKT 名、引脚顺序、版本、再分发许可。",
+      "check": "模型名须出现在实际运行网表；检查限幅、饱和或扰动对照，不以收敛代替正确。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": []
+    },
+    {
+      "id": "ngspice",
+      "name": "ngspice",
+      "kind": "仿真替代引擎",
+      "profiles": [
+        "sim"
+      ],
+      "probe": "exe:ngspice_con|ngspice",
+      "url": "https://ngspice.sourceforge.io/download.html",
+      "install": "使用开源兼容网表时选；不能把加密 PSpice 模型当通用库。",
+      "check": "ngspice -b 对独立测试网表生成预期结果。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "qspice",
+      "name": "QSPICE",
+      "kind": "仿真替代引擎",
+      "profiles": [
+        "sim"
+      ],
+      "probe": "exe:QSPICE|QSPICE64|QUX",
+      "url": "https://www.qorvo.com/design-hub/calculators-simulation/qspice",
+      "install": "项目特定对照分支；按 Qorvo 版工具与模型说明安装。",
+      "check": "同输入、同负载比较波形；记录能读的模型方言。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "pspice",
+      "name": "PSpice for TI / Cadence PSpice",
+      "kind": "仿真替代引擎",
+      "profiles": [
+        "sim"
+      ],
+      "probe": "manual",
+      "url": "https://www.ti.com/tool/PSPICE-FOR-TI",
+      "install": "遇到指定模型时再装并确认授权。历史 A13 有准备好的工程，不能据此写成已原生运行。",
+      "check": "拿到该引擎本身的日志和 .meas，不能拿 LTspice 日志替代。",
+      "history": "历史分支：准备不等于执行",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "supply",
+      "name": "立创商城 / 嘉立创贴片库与原厂手册",
+      "kind": "网页服务",
+      "profiles": [
+        "parts"
+      ],
+      "probe": "manual",
+      "url": "https://www.szlcsc.com/",
+      "install": "不必为报价安装客户端；按 MPN、封装、立创编号，分别查商城库存与 SMT 当批可用料。",
+      "check": "同一天回读单价、阶梯、MOQ/倍数、板外件；未询到的单列。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": []
+    },
+    {
+      "id": "idf",
+      "name": "Espressif ESP-IDF / idf.py",
+      "kind": "嵌入式 SDK",
+      "profiles": [
+        "firmware"
+      ],
+      "probe": "exe:idf.py|idf",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.5.2/esp32s3/get-started/index.html",
+      "install": "复现该项目用 ESP-IDF 5.5.2 ESP32-S3 环境，先运行该安装的 export 脚本。",
+      "check": "idf.py --version；编译项目副本并审查 target、分区与镜像，初次接手不烧录。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": []
+    },
+    {
+      "id": "xtensa",
+      "name": "Xtensa GCC/GDB、CMake 与 Ninja",
+      "kind": "SDK 工具链",
+      "profiles": [
+        "firmware"
+      ],
+      "probe": "exe:xtensa-esp32s3-elf-gcc|xtensa-esp-elf-gcc",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.5.2/esp32s3/api-guides/tools/idf-tools.html",
+      "install": "跟随 ESP-IDF 工具清单，不混用系统 GCC；同时查看 cmake、ninja。",
+      "check": "在 IDF shell 核 GCC、CMake、Ninja 的路径/版本与构建日志 target。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": []
+    },
+    {
+      "id": "esptool",
+      "name": "esptool / IDF Monitor",
+      "kind": "串口工具",
+      "profiles": [
+        "firmware",
+        "bench"
+      ],
+      "probe": "pkg:esptool",
+      "url": "https://docs.espressif.com/projects/esptool/en/latest/esp32s3/",
+      "install": "优先使用 IDF 管理的 Python 与 esptool，IDF Monitor 随 SDK；单独分析主机不必装整套 SDK。",
+      "check": "同一解释器执行 python -m esptool --help；查询帮助不需要板子。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "openocd",
+      "name": "OpenOCD + ESP USB JTAG",
+      "kind": "调试器",
+      "profiles": [
+        "firmware",
+        "bench"
+      ],
+      "probe": "exe:openocd",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.5.2/esp32s3/api-guides/jtag-debugging/",
+      "install": "需要调试硬件时才按 ESP-IDF 对应版本安装，另核接线与驱动。",
+      "check": "用 --version 验安装；电路未确认时不要 attach。",
+      "history": "台架候选，不是所有板上任务的依赖",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "pyserial",
+      "name": "pySerial",
+      "kind": "Python 串口库",
+      "profiles": [
+        "bench"
+      ],
+      "probe": "pkg:pyserial",
+      "url": "https://pyserial.readthedocs.io/",
+      "install": "在运行主机脚本的 venv 装 pyserial；导入名 serial，不要装同名 serial 项目。",
+      "check": "在当前 venv 读发行版本；真正枚举、握手由台架步骤另做。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": []
+    },
+    {
+      "id": "bleak",
+      "name": "Bleak / 系统 BLE 后端",
+      "kind": "Python 蓝牙库",
+      "profiles": [
+        "bench"
+      ],
+      "probe": "pkg:bleak",
+      "url": "https://bleak.readthedocs.io/",
+      "install": "Windows 用系统 WinRT 与蓝牙适配器。电脑量测脚本在自己的 venv 装 bleak。",
+      "check": "先查包版本；随后用获准的只读 HELLO/STATUS 实证，系统显示已配对不等于 GATT 已连。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": []
+    },
+    {
+      "id": "usbdrv",
+      "name": "串口/USB 驱动、数据线、BLE 适配器",
+      "kind": "设备与 OS",
+      "profiles": [
+        "bench"
+      ],
+      "probe": "manual",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.5.2/esp32s3/get-started/establish-serial-connection.html",
+      "install": "只为板上实际的原生 USB 或桥芯片装对应官方驱动；确认是数据线。",
+      "check": "台架时按 VID/PID/板标识辨认目标；本次环境自检不访问串口。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": []
+    },
+    {
+      "id": "web-api",
+      "name": "前台浏览器 Web Bluetooth / Web Serial",
+      "kind": "浏览器能力",
+      "profiles": [
+        "web"
+      ],
+      "probe": "manual",
+      "url": "https://developer.chrome.com/docs/capabilities/bluetooth",
+      "install": "按目标手机与桌面分别验证；两者不是可用 npm 安装的硬件驱动。不要把 PC 转发演示认作手机直连。",
+      "check": "在安全上下文检测 navigator.bluetooth/serial 和用户手势；配对、断电续传用目标真机验。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": []
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright 与相配浏览器",
+      "kind": "网页自动化",
+      "profiles": [
+        "web"
+      ],
+      "probe": "pkg:playwright",
+      "url": "https://playwright.dev/",
+      "install": "跟随项目 Python 或 Node 栈安装相配浏览器；不为静态阅读强装。此检测只发现 Python 发行包，Node 项目需看锁文件。",
+      "check": "本地模拟断连验证进度/CSV；不会证明真实蓝牙配对。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "scipy",
+      "name": "SciPy",
+      "kind": "谱与数值优化",
+      "profiles": [
+        "data"
+      ],
+      "probe": "pkg:scipy",
+      "url": "https://scipy.org/install/",
+      "install": "在数据分析 venv 固定版本，与原始频率、复数符号、单位一并保存。",
+      "check": "对已知 RC/合成谱回放；DRT 正则化和分辨率不得从绘图倒推出。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": []
+    },
+    {
+      "id": "numpy",
+      "name": "NumPy",
+      "kind": "数值计算",
+      "profiles": [
+        "data"
+      ],
+      "probe": "pkg:numpy",
+      "url": "https://numpy.org/install/",
+      "install": "分析环境安装；纯 CSV 阅读不强制。",
+      "check": "核版本，用人算的单点验证复数及相位。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": []
+    },
+    {
+      "id": "pandas",
+      "name": "pandas",
+      "kind": "历史表格",
+      "profiles": [
+        "data"
+      ],
+      "probe": "pkg:pandas",
+      "url": "https://pandas.pydata.org/getting_started.html",
+      "install": "读取多来源 CSV/MPT 时按需使用，保留导出的原列。",
+      "check": "确认频率/实虚部单位、错列或缺测不会被填成零。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "matplotlib",
+      "name": "Matplotlib",
+      "kind": "绘图",
+      "profiles": [
+        "data",
+        "handoff"
+      ],
+      "probe": "pkg:matplotlib",
+      "url": "https://matplotlib.org/stable/install/",
+      "install": "需要输出 Nyquist / Bode / DRT 图时安装。",
+      "check": "核 Re、−Im 的轴、长宽比和图例，并回读导出。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "eclab",
+      "name": "BioLogic EC-Lab / SP-150",
+      "kind": "商用仪器配套软件",
+      "profiles": [
+        "data",
+        "bench"
+      ],
+      "probe": "manual",
+      "url": "https://www.biologic.net/",
+      "install": "只有操控对照设备时才用厂家软件与许可；阅读已有 CSV/MPT 不要求安装。",
+      "check": "真实编号、SOC、温度和采样条件一致才作成对精度对照。",
+      "history": "实际使用其仪器导出数据；不代表每台电脑操控过该仪器",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "bambu",
+      "name": "Bambu Studio",
+      "kind": "切片软件",
+      "profiles": [
+        "fixture"
+      ],
+      "probe": "exe:bambu-studio|bambu-studio-console",
+      "url": "https://bambulab.com/en/download/studio",
+      "install": "与打印机/PETG 项目参数相配，直接读 3MF；不用自动发送打印。",
+      "check": "核喷嘴、打印板、单位与孤岛，试片实装是另一级验证。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": false,
+      "aliases": [
+        "Bambu Studio/bambu-studio.exe"
+      ]
+    },
+    {
+      "id": "blender",
+      "name": "Blender",
+      "kind": "结构/几何工具",
+      "profiles": [
+        "fixture"
+      ],
+      "probe": "exe:blender",
+      "url": "https://www.blender.org/download/",
+      "install": "需要编辑/检查网格时使用；参数几何优先保留原建模路径。",
+      "check": "验证封闭、单位、与原底座接口及活动行程。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": true,
+      "aliases": [
+        "Blender Foundation/Blender */blender.exe"
+      ]
+    },
+    {
+      "id": "cadq",
+      "name": "CadQuery/OCP",
+      "kind": "参数化机械 CAD",
+      "profiles": [
+        "fixture"
+      ],
+      "probe": "pkg:cadquery",
+      "url": "https://cadquery.readthedocs.io/",
+      "install": "仅在源脚本使用时复现其独立环境；替代 OpenSCAD 的流程不是必装项。",
+      "check": "导出 STEP/STL 后量一处已知直径。",
+      "history": "按实际 CAD 源选路",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "openscad",
+      "name": "OpenSCAD",
+      "kind": "参数化机械 CAD",
+      "profiles": [
+        "fixture"
+      ],
+      "probe": "exe:openscad",
+      "url": "https://openscad.org/downloads.html",
+      "install": "打开 .scad 源时选用；和网格编辑器不是一回事。",
+      "check": "从参数生成试配件并核尺寸。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "trimesh",
+      "name": "trimesh / manifold3d / Shapely",
+      "kind": "网格运算",
+      "profiles": [
+        "fixture"
+      ],
+      "probe": "pkg:trimesh",
+      "url": "https://trimesh.org/install.html",
+      "install": "按所用布尔引擎装相应库；首项存在不代表其他后端均存在。",
+      "check": "布尔运算后查 watertight、体积和独立壳，不用仅靠渲染。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "doc",
+      "name": "python-docx / python-pptx / openpyxl / Pillow",
+      "kind": "可编辑交接文件",
+      "profiles": [
+        "handoff"
+      ],
+      "probe": "pkg:python-docx",
+      "url": "https://python-docx.readthedocs.io/",
+      "install": "依交付格式选对应包，不是电路设计前置；Office/LibreOffice 用于原生回读。",
+      "check": "在目标应用打开抽查版心、公式、图层与链接；检测只查首项。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "pdf",
+      "name": "PyMuPDF / pypdf",
+      "kind": "PDF 读回与摘录",
+      "profiles": [
+        "handoff",
+        "parts"
+      ],
+      "probe": "pkg:pypdf",
+      "url": "https://pypdf.readthedocs.io/",
+      "install": "按任务选文本抽取或渲染器；原厂修订、页码需回到原文。检测只查 pypdf。",
+      "check": "抽一页引脚表对照人工可读原页；OCR 不足要标明。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "adlib",
+      "name": "Analog Devices AD5940/AD5941 参考固件",
+      "kind": "芯片库",
+      "profiles": [
+        "firmware"
+      ],
+      "probe": "manual",
+      "url": "https://github.com/analogdevicesinc/ad5940lib",
+      "install": "确实沿用 AD5941 的单通道板才依赖；换做外置 DAC/ADC 的四通道不能照搬。",
+      "check": "核 SPI 读写、寄存器定义与当前实际芯片。",
+      "history": "工程脚本、产物或运行记录",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "origin",
+      "name": "Origin / OriginPro（EditaPlot 的可编辑 OPJU 路线）",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "data",
+        "handoff"
+      ],
+      "probe": "manual",
+      "url": "https://www.originlab.com/",
+      "install": "沿用 EditaPlot 生成真正 OPJU 时，须另有 Windows 与可用的 Origin 许可，并按上游方法配置 Python 连接；只作静态图可用 Matplotlib。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "mobile-gatt",
+      "name": "nRF Connect for Mobile（可选的独立 GATT 客户端）",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "bench",
+        "web"
+      ],
+      "probe": "manual",
+      "url": "https://www.nordicsemi.com/Products/Development-tools/nRF-Connect-for-mobile",
+      "install": "只在区分广播、GATT 服务与网页适配问题时选；它不能证明产品网页能连。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "pyltspice",
+      "name": "PyLTSpice / spicelib",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "sim"
+      ],
+      "probe": "pkg:PyLTSpice",
+      "url": "https://pyltspice.readthedocs.io/",
+      "install": "批量仿真、读取 .raw；C 盘大文件不重复复制。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "dm",
+      "name": "JLC DFM／制造商工艺检查",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "kicad",
+        "parts"
+      ],
+      "probe": "manual",
+      "url": "https://jlcpcb.com/",
+      "install": "用板厂当期规则，以真实 Gerber/钻孔做可制造性回读。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "freerouting",
+      "name": "Freerouting",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "kicad"
+      ],
+      "probe": "manual",
+      "url": "https://github.com/freerouting/freerouting",
+      "install": "出现在历史讨论中；不作为布线验收或替代手工逐网布线的默认工具。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "easyeda2kicad",
+      "name": "easyeda2kicad",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "parts",
+        "kicad"
+      ],
+      "probe": "exe:easyeda2kicad",
+      "url": "https://github.com/uPesy/easyeda2kicad.py",
+      "install": "若需要转换器件再用；转换后核 symbol pin→footprint pad→手册。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "scope",
+      "name": "万用表、示波器、限流电源和四线标准件",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "bench"
+      ],
+      "probe": "manual",
+      "url": "https://www.tek.com/en/products/oscilloscopes",
+      "install": "按测点的带宽、量程、输入接地选择；离线回放不要求实体设备。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "otatool",
+      "name": "ESP-IDF otatool.py",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "firmware"
+      ],
+      "probe": "manual",
+      "url": "https://docs.espressif.com/projects/esp-idf/en/v5.5.2/esp32s3/api-reference/system/ota.html",
+      "install": "按项目分区和固件版本阅读；环境检测不操作 otadata。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "sqlite",
+      "name": "SQLite / Python sqlite3",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "data"
+      ],
+      "probe": "stdlib:sqlite3",
+      "url": "https://sqlite.org/download.html",
+      "install": "优先用 Python 标准库只读打开历史库副本；不要求另装 sqlite3.exe。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "vite",
+      "name": "Vite / Node 网页项目",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "web"
+      ],
+      "probe": "manual",
+      "url": "https://vite.dev/guide/",
+      "install": "有 package-lock 和对应 scripts 的工程才装 npm 依赖；无构建静态页不需要。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "httpserver",
+      "name": "Python 本地 HTTP 服务",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "web"
+      ],
+      "probe": "stdlib:http.server",
+      "url": "https://docs.python.org/3/library/http.server.html",
+      "install": "已有 Python 时无需另装；台架本地调试限制在回环地址。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "freecad",
+      "name": "FreeCAD",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "fixture"
+      ],
+      "probe": "exe:freecadcmd|FreeCAD",
+      "url": "https://www.freecad.org/downloads.php",
+      "install": "需要读特定 STEP/FCStd 或做几何校核时选。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "ezdxf",
+      "name": "ezdxf",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "fixture"
+      ],
+      "probe": "pkg:ezdxf",
+      "url": "https://ezdxf.readthedocs.io/",
+      "install": "有 DXF 外形或夹具加工图才用。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "inkscape",
+      "name": "Inkscape",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "handoff"
+      ],
+      "probe": "exe:inkscape",
+      "url": "https://inkscape.org/release/",
+      "install": "需要核矢量工程图时选。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "archives",
+      "name": "7-Zip / Zstandard",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "handoff"
+      ],
+      "probe": "exe:7z|7zz",
+      "url": "https://www.7-zip.org/",
+      "install": "ZIP 可用标准库；.zst 历史归档可用对应 zstd 读器；不要求新装解压软件。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "git-lfs",
+      "name": "Git LFS",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "handoff"
+      ],
+      "probe": "exe:git-lfs",
+      "url": "https://git-lfs.com/",
+      "install": "只在源仓使用 LFS 时安装，收到指针不等于收到 PDF 或二进制。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "office",
+      "name": "Office / LibreOffice / Pandoc",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "handoff"
+      ],
+      "probe": "manual",
+      "url": "https://www.libreoffice.org/download/download-libreoffice/",
+      "install": "按目标编辑器/转换格式选一个。实际打开交付文件，不靠生成器日志猜版式。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "android",
+      "name": "Android Studio / Android SDK",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "web"
+      ],
+      "probe": "manual",
+      "url": "https://developer.android.com/studio",
+      "install": "原生安卓 BLE 客户端路线才需要，不是网页或台架工具的前置。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "xcode",
+      "name": "Xcode / Core Bluetooth",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "web"
+      ],
+      "probe": "manual",
+      "url": "https://developer.apple.com/xcode/",
+      "install": "为 iOS 原生直连路线准备；需兼容的 macOS，Windows 端不能冒充真机测试。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "tflm",
+      "name": "LiteRT for Microcontrollers、XGBoost、ONNX",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "data"
+      ],
+      "probe": "manual",
+      "url": "https://github.com/tensorflow/tflite-micro",
+      "install": "按真实模型格式选用，桌面训练/转换和板上推理分开；检查模型、内存及真板预测。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "octave",
+      "name": "MATLAB / 可替代的数值分析",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "data"
+      ],
+      "probe": "manual",
+      "url": "https://www.mathworks.com/products/matlab.html",
+      "install": "有 .m 代码或需对照验证才用；Python 足够时不要求许可证。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "docker",
+      "name": "容器工具 Docker",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "web"
+      ],
+      "probe": "exe:docker",
+      "url": "https://docs.docker.com/get-started/",
+      "install": "只在项目自带容器时选；桌面 EDA 和 USB 驱动不靠容器获得。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "f405",
+      "name": "STM32CubeIDE / CubeProgrammer",
+      "kind": "按工程选用的配套工具",
+      "profiles": [
+        "firmware"
+      ],
+      "probe": "manual",
+      "url": "https://www.st.com/en/development-tools/stm32cubeide.html",
+      "install": "只在改为 STM32 的独立硬件分支选；沿用 ESP32-S3 不装此套。",
+      "check": "先查看命令/帮助或打开已知样例；核输出与本项目原生路径一致。",
+      "history": "历史出现过的工具/备选或其官方配套；不据此认定上板成功",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-academic-humanizer",
+      "name": "academic-humanizer",
+      "kind": "外部 Skill",
+      "profiles": [
+        "handoff"
+      ],
+      "probe": "skill:academic-humanizer",
+      "url": "https://github.com/AIScientists-Dev/academic-humanizer/blob/94b88b23703bed7df507acae7d6d5876209a0cdf/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-blender-assembly-structure",
+      "name": "blender-assembly-structure",
+      "kind": "外部 Skill",
+      "profiles": [
+        "fixture"
+      ],
+      "probe": "skill:blender-assembly-structure",
+      "url": "https://github.com/XliuXjianX/blender-production-skills/blob/0da972636c85598bebfb3080cf7768d01b41cf99/blender-assembly-structure/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-blender-direct-surface-modeling",
+      "name": "blender-direct-surface-modeling",
+      "kind": "外部 Skill",
+      "profiles": [
+        "fixture"
+      ],
+      "probe": "skill:blender-direct-surface-modeling",
+      "url": "https://github.com/XliuXjianX/blender-production-skills/blob/0da972636c85598bebfb3080cf7768d01b41cf99/blender-direct-surface-modeling/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-blender-geometry-validation",
+      "name": "blender-geometry-validation",
+      "kind": "外部 Skill",
+      "profiles": [
+        "fixture"
+      ],
+      "probe": "skill:blender-geometry-validation",
+      "url": "https://github.com/XliuXjianX/blender-production-skills/blob/0da972636c85598bebfb3080cf7768d01b41cf99/blender-geometry-validation/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-bom",
+      "name": "bom",
+      "kind": "外部 Skill",
+      "profiles": [
+        "parts"
+      ],
+      "probe": "skill:bom",
+      "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/bom/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-brainstorming",
+      "name": "brainstorming",
+      "kind": "外部 Skill",
+      "profiles": [
+        "start"
+      ],
+      "probe": "skill:brainstorming",
+      "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-browse",
+      "name": "browse",
+      "kind": "外部 Skill",
+      "profiles": [
+        "web"
+      ],
+      "probe": "skill:browse",
+      "url": "https://github.com/garrytan/gstack/blob/92d64a9e1135afac4ea2e9688a3d074e2de3dec6/browse/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-browser",
+      "name": "browser",
+      "kind": "外部 Skill",
+      "profiles": [
+        "web"
+      ],
+      "probe": "skill:browser",
+      "url": "",
+      "install": "宿主插件能力；从搭档实际客户端的插件目录确认，不猜包名。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-browser-qa",
+      "name": "browser-qa",
+      "kind": "外部 Skill",
+      "profiles": [
+        "web"
+      ],
+      "probe": "skill:browser-qa",
+      "url": "https://github.com/affaan-m/everything-claude-code/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/browser-qa/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-codebase-onboarding",
+      "name": "codebase-onboarding",
+      "kind": "外部 Skill",
+      "profiles": [
+        "start",
+        "firmware"
+      ],
+      "probe": "skill:codebase-onboarding",
+      "url": "https://github.com/affaan-m/everything-claude-code/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/codebase-onboarding/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-computer-use",
+      "name": "computer-use",
+      "kind": "外部 Skill",
+      "profiles": [
+        "easyeda",
+        "web"
+      ],
+      "probe": "skill:computer-use",
+      "url": "",
+      "install": "宿主插件能力；从搭档实际客户端的插件目录确认，不猜包名。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-context-save",
+      "name": "context-save",
+      "kind": "外部 Skill",
+      "profiles": [
+        "handoff"
+      ],
+      "probe": "skill:context-save",
+      "url": "https://github.com/garrytan/gstack/blob/92d64a9e1135afac4ea2e9688a3d074e2de3dec6/context-save/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-datasheets",
+      "name": "datasheets",
+      "kind": "外部 Skill",
+      "profiles": [
+        "parts",
+        "sim"
+      ],
+      "probe": "skill:datasheets",
+      "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/datasheets/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-design-and-review-circuit",
+      "name": "design-and-review-circuit",
+      "kind": "外部 Skill",
+      "profiles": [
+        "kicad",
+        "sim",
+        "easyeda"
+      ],
+      "probe": "skill:design-and-review-circuit",
+      "url": "https://github.com/Keitark/pcba-design-skills/blob/d41e9996f052016727403236cf0f7476f8f23a1b/.agents/skills/design-and-review-circuit/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-design-html",
+      "name": "design-html",
+      "kind": "外部 Skill",
+      "profiles": [
+        "web"
+      ],
+      "probe": "skill:design-html",
+      "url": "https://github.com/garrytan/gstack/blob/92d64a9e1135afac4ea2e9688a3d074e2de3dec6/design-html/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-diagnosing-bugs",
+      "name": "diagnosing-bugs",
+      "kind": "外部 Skill",
+      "profiles": [
+        "bench",
+        "firmware"
+      ],
+      "probe": "skill:diagnosing-bugs",
+      "url": "",
+      "install": "已见本地技能；未锁定同一公开上游。用原授权副本，或选本库同环节 bench-*。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-digikey",
+      "name": "digikey",
+      "kind": "外部 Skill",
+      "profiles": [
+        "parts"
+      ],
+      "probe": "skill:digikey",
+      "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/digikey/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-documents",
+      "name": "documents",
+      "kind": "外部 Skill",
+      "profiles": [
+        "handoff"
+      ],
+      "probe": "skill:documents",
+      "url": "",
+      "install": "宿主插件能力；从搭档实际客户端的插件目录确认，不猜包名。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-easyeda-agent",
+      "name": "easyeda-agent",
+      "kind": "外部 Skill",
+      "profiles": [
+        "easyeda"
+      ],
+      "probe": "skill:easyeda-agent",
+      "url": "https://github.com/zhoushoujianwork/easyeda-agent/blob/72290fb8b502c098ec477e87365f7d1c8a45da79/.agents/skills/easyeda-agent/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-easyeda-api",
+      "name": "easyeda-api",
+      "kind": "外部 Skill",
+      "profiles": [
+        "easyeda-api"
+      ],
+      "probe": "skill:easyeda-api",
+      "url": "https://github.com/easyeda/easyeda-api-skill/blob/de1d5fb769b6f240ba35c9bc4fbea5f7459ef627/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-easyeda-eprj3",
+      "name": "easyeda-eprj3",
+      "kind": "外部 Skill",
+      "profiles": [
+        "easyeda-file"
+      ],
+      "probe": "skill:easyeda-eprj3",
+      "url": "https://github.com/easyeda/easyeda-eprj3-skill/blob/acb1ed3a8c25cd4365cff95198885e46902b054d/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-easyeda-pro-format-skill",
+      "name": "easyeda-pro-format-skill",
+      "kind": "外部 Skill",
+      "profiles": [
+        "easyeda-file"
+      ],
+      "probe": "skill:easyeda-pro-format-skill",
+      "url": "https://github.com/easyeda/easyeda-pro-format-skill/blob/3131a0f6506e8d8bb00a16d957af3d046dec97a7/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-easyeda-repo-lookup",
+      "name": "easyeda-repo-lookup",
+      "kind": "外部 Skill",
+      "profiles": [
+        "easyeda"
+      ],
+      "probe": "skill:easyeda-repo-lookup",
+      "url": "https://github.com/zhoushoujianwork/easyeda-agent/blob/72290fb8b502c098ec477e87365f7d1c8a45da79/.agents/skills/easyeda-repo-lookup/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "可选同源扩展；不当作历史使用证明",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-easyeda-repo-maintain",
+      "name": "easyeda-repo-maintain",
+      "kind": "外部 Skill",
+      "profiles": [
+        "easyeda"
+      ],
+      "probe": "skill:easyeda-repo-maintain",
+      "url": "https://github.com/zhoushoujianwork/easyeda-agent/blob/72290fb8b502c098ec477e87365f7d1c8a45da79/.agents/skills/easyeda-repo-maintain/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "可选同源扩展；不当作历史使用证明",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-easyeda-schematic-net-fanout",
+      "name": "easyeda-schematic-net-fanout",
+      "kind": "外部 Skill",
+      "profiles": [
+        "easyeda-api"
+      ],
+      "probe": "skill:easyeda-schematic-net-fanout",
+      "url": "https://github.com/easyeda/easyeda-enhanced-schematic-skill/blob/0c4b9a0ad94d532923dee5c828a6efa7444f4506/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-editaplot",
+      "name": "editaplot",
+      "kind": "外部 Skill",
+      "profiles": [
+        "data",
+        "handoff"
+      ],
+      "probe": "skill:editaplot",
+      "url": "https://github.com/hang-jin/editaplot/blob/d93cd319c789d078da55acd75d120209b9288c83/skill/editaplot/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-element14",
+      "name": "element14",
+      "kind": "外部 Skill",
+      "profiles": [
+        "parts"
+      ],
+      "probe": "skill:element14",
+      "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/element14/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "可选同源扩展；不当作历史使用证明",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-emc",
+      "name": "emc",
+      "kind": "外部 Skill",
+      "profiles": [
+        "kicad"
+      ],
+      "probe": "skill:emc",
+      "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/emc/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-frontend-design-direction",
+      "name": "frontend-design-direction",
+      "kind": "外部 Skill",
+      "profiles": [
+        "web"
+      ],
+      "probe": "skill:frontend-design-direction",
+      "url": "https://github.com/affaan-m/everything-claude-code/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/frontend-design-direction/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-gordensuperpptskill",
+      "name": "GordenSuperPPTSkill",
+      "kind": "外部 Skill",
+      "profiles": [
+        "handoff"
+      ],
+      "probe": "skill:GordenSuperPPTSkill",
+      "url": "https://github.com/GordenSun/GordenSuperPPTSkills/blob/8c05583dab8334182b71738e8dfbbec5c56a1951/GordenSuperPPTSkill/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-humanizer-zh",
+      "name": "humanizer-zh",
+      "kind": "外部 Skill",
+      "profiles": [
+        "handoff"
+      ],
+      "probe": "skill:humanizer-zh",
+      "url": "https://github.com/holygeek00/humanizer-zh-cn/blob/401e372eeb1a91045d15ec21c2d13b9d0f7842ea/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-imagegen",
+      "name": "imagegen",
+      "kind": "外部 Skill",
+      "profiles": [
+        "handoff"
+      ],
+      "probe": "skill:imagegen",
+      "url": "",
+      "install": "宿主插件能力；从搭档实际客户端的插件目录确认，不猜包名。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-investigate-first",
+      "name": "investigate-first",
+      "kind": "外部 Skill",
+      "profiles": [
+        "bench"
+      ],
+      "probe": "skill:investigate-first",
+      "url": "",
+      "install": "已见本地技能；未锁定同一公开上游。用原授权副本，或选本库同环节 bench-*。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-jlcpcb",
+      "name": "jlcpcb",
+      "kind": "外部 Skill",
+      "profiles": [
+        "parts",
+        "kicad"
+      ],
+      "probe": "skill:jlcpcb",
+      "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/jlcpcb/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-kicad",
+      "name": "kicad",
+      "kind": "外部 Skill",
+      "profiles": [
+        "kicad"
+      ],
+      "probe": "skill:kicad",
+      "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/kicad/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-knowledge-ops",
+      "name": "knowledge-ops",
+      "kind": "外部 Skill",
+      "profiles": [
+        "start",
+        "handoff"
+      ],
+      "probe": "skill:knowledge-ops",
+      "url": "https://github.com/affaan-m/everything-claude-code/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/knowledge-ops/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-landing-page-design",
+      "name": "landing-page-design",
+      "kind": "外部 Skill",
+      "profiles": [
+        "web"
+      ],
+      "probe": "skill:landing-page-design",
+      "url": "",
+      "install": "已见本地技能；未锁定同一公开上游。用原授权副本，或选本库同环节 bench-*。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-lcsc",
+      "name": "lcsc",
+      "kind": "外部 Skill",
+      "profiles": [
+        "parts"
+      ],
+      "probe": "skill:lcsc",
+      "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/lcsc/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-manage-pcba-program",
+      "name": "manage-pcba-program",
+      "kind": "外部 Skill",
+      "profiles": [
+        "start"
+      ],
+      "probe": "skill:manage-pcba-program",
+      "url": "https://github.com/Keitark/pcba-design-skills/blob/d41e9996f052016727403236cf0f7476f8f23a1b/.agents/skills/manage-pcba-program/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "可选同源扩展；不当作历史使用证明",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-mouser",
+      "name": "mouser",
+      "kind": "外部 Skill",
+      "profiles": [
+        "parts"
+      ],
+      "probe": "skill:mouser",
+      "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/mouser/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-operate-jlcpcb-order",
+      "name": "operate-jlcpcb-order",
+      "kind": "外部 Skill",
+      "profiles": [
+        "parts"
+      ],
+      "probe": "skill:operate-jlcpcb-order",
+      "url": "https://github.com/Keitark/pcba-design-skills/blob/d41e9996f052016727403236cf0f7476f8f23a1b/.agents/skills/operate-jlcpcb-order/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "可选同源扩展；不当作历史使用证明",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-pcb-layout-review",
+      "name": "pcb-layout-review",
+      "kind": "外部 Skill",
+      "profiles": [
+        "kicad"
+      ],
+      "probe": "skill:pcb-layout-review",
+      "url": "https://github.com/Keitark/pcba-design-skills/blob/d41e9996f052016727403236cf0f7476f8f23a1b/.agents/skills/pcb-layout-review/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "可选同源扩展；不当作历史使用证明",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-pcbway",
+      "name": "pcbway",
+      "kind": "外部 Skill",
+      "profiles": [
+        "parts"
+      ],
+      "probe": "skill:pcbway",
+      "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/pcbway/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "可选同源扩展；不当作历史使用证明",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-plan-electronic-product",
+      "name": "plan-electronic-product",
+      "kind": "外部 Skill",
+      "profiles": [
+        "start"
+      ],
+      "probe": "skill:plan-electronic-product",
+      "url": "https://github.com/Keitark/pcba-design-skills/blob/d41e9996f052016727403236cf0f7476f8f23a1b/.agents/skills/plan-electronic-product/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "可选同源扩展；不当作历史使用证明",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-presentations",
+      "name": "presentations",
+      "kind": "外部 Skill",
+      "profiles": [
+        "handoff"
+      ],
+      "probe": "skill:presentations",
+      "url": "",
+      "install": "宿主插件能力；从搭档实际客户端的插件目录确认，不猜包名。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-qualify-pcba-sourcing",
+      "name": "qualify-pcba-sourcing",
+      "kind": "外部 Skill",
+      "profiles": [
+        "parts"
+      ],
+      "probe": "skill:qualify-pcba-sourcing",
+      "url": "https://github.com/Keitark/pcba-design-skills/blob/d41e9996f052016727403236cf0f7476f8f23a1b/.agents/skills/qualify-pcba-sourcing/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-release-pcba-fabrication",
+      "name": "release-pcba-fabrication",
+      "kind": "外部 Skill",
+      "profiles": [
+        "kicad",
+        "parts"
+      ],
+      "probe": "skill:release-pcba-fabrication",
+      "url": "https://github.com/Keitark/pcba-design-skills/blob/d41e9996f052016727403236cf0f7476f8f23a1b/.agents/skills/release-pcba-fabrication/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "可选同源扩展；不当作历史使用证明",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-schematic-humanizer",
+      "name": "schematic-humanizer",
+      "kind": "外部 Skill",
+      "profiles": [
+        "kicad",
+        "easyeda"
+      ],
+      "probe": "skill:schematic-humanizer",
+      "url": "https://github.com/Keitark/pcba-design-skills/blob/d41e9996f052016727403236cf0f7476f8f23a1b/.agents/skills/schematic-humanizer/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-sites",
+      "name": "sites",
+      "kind": "外部 Skill",
+      "profiles": [
+        "web"
+      ],
+      "probe": "skill:sites",
+      "url": "",
+      "install": "宿主插件能力；从搭档实际客户端的插件目录确认，不猜包名。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-spice",
+      "name": "spice",
+      "kind": "外部 Skill",
+      "profiles": [
+        "sim"
+      ],
+      "probe": "skill:spice",
+      "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/spice/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-story-to-native-slides",
+      "name": "story-to-native-slides",
+      "kind": "外部 Skill",
+      "profiles": [
+        "handoff"
+      ],
+      "probe": "skill:story-to-native-slides",
+      "url": "",
+      "install": "已见本地技能；未锁定同一公开上游。用原授权副本，或选本库同环节 bench-*。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    },
+    {
+      "id": "skill-systematic-debugging",
+      "name": "systematic-debugging",
+      "kind": "外部 Skill",
+      "profiles": [
+        "bench",
+        "firmware"
+      ],
+      "probe": "skill:systematic-debugging",
+      "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/SKILL.md",
+      "install": "锁定提交后取含 SKILL.md 的整个目录；按声明名安装。",
+      "check": "读入口 description 与伴随资源，在一次小任务验证信息增益；安装不表示读过。",
+      "history": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+      "optional": true,
+      "aliases": []
+    }
+  ]
+}

@@ -9,7 +9,7 @@ def mod(folder,file):
 class TestWorkflow(unittest.TestCase):
  def test_catalog_and_clinic(self):
     clinic=(R/"docs/CLINIC.md").read_text("utf8");readme=(R/"README.md").read_text("utf8");skills=sorted(S.glob('*/SKILL.md'))
-    self.assertEqual(len(skills),19)
+    self.assertEqual(len(skills),20)
     for f in skills:
         name=f.parent.name;t=f.read_text('utf8')
         self.assertIn('name: '+name+'\n',t);self.assertIn('description:',t);self.assertIn(name+'/SKILL.md',clinic);self.assertIn(name+'/SKILL.md',readme)

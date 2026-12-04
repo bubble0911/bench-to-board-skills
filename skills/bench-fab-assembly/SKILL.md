@@ -5,6 +5,8 @@ description: 检查 Gerber、钻孔、层叠、钢网、BOM/CPL 与订单回读�
 
 # 投板、SMT 和实装不是一个状态
 
+**【开工前工具链提示】** 首次使用请先对搭档说出本次所需、已发现、缺少或待确认的工具与安装入口。本环节选 **kicad 或 easyeda，另选 parts**；不能检查就说未探测，纯讨论可直接说无需安装。没有整仓也能看[逐项安装表](https://github.com/bubble0911/bench-to-board-skills/blob/main/docs/TOOLCHAIN.md)。环境未变不必重复。
+
 准备好文件、工厂接受工艺、拿到正确贴装的板，是三件事。
 
 **开场可以这样说**（示范用语，非历史原句）：

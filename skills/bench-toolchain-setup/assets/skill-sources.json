@@ -1,0 +1,638 @@
+[
+  {
+    "name": "academic-humanizer",
+    "profiles": [
+      "handoff"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "AIScientists-Dev/academic-humanizer",
+    "commit": "94b88b23703bed7df507acae7d6d5876209a0cdf",
+    "path": "SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/AIScientists-Dev/academic-humanizer/blob/94b88b23703bed7df507acae7d6d5876209a0cdf/SKILL.md"
+  },
+  {
+    "name": "blender-assembly-structure",
+    "profiles": [
+      "fixture"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "XliuXjianX/blender-production-skills",
+    "commit": "0da972636c85598bebfb3080cf7768d01b41cf99",
+    "path": "blender-assembly-structure/SKILL.md",
+    "identity": "条目正文与本机归一化 Git blob 匹配",
+    "url": "https://github.com/XliuXjianX/blender-production-skills/blob/0da972636c85598bebfb3080cf7768d01b41cf99/blender-assembly-structure/SKILL.md"
+  },
+  {
+    "name": "blender-direct-surface-modeling",
+    "profiles": [
+      "fixture"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "XliuXjianX/blender-production-skills",
+    "commit": "0da972636c85598bebfb3080cf7768d01b41cf99",
+    "path": "blender-direct-surface-modeling/SKILL.md",
+    "identity": "条目正文与本机归一化 Git blob 匹配",
+    "url": "https://github.com/XliuXjianX/blender-production-skills/blob/0da972636c85598bebfb3080cf7768d01b41cf99/blender-direct-surface-modeling/SKILL.md"
+  },
+  {
+    "name": "blender-geometry-validation",
+    "profiles": [
+      "fixture"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "XliuXjianX/blender-production-skills",
+    "commit": "0da972636c85598bebfb3080cf7768d01b41cf99",
+    "path": "blender-geometry-validation/SKILL.md",
+    "identity": "条目正文与本机归一化 Git blob 匹配",
+    "url": "https://github.com/XliuXjianX/blender-production-skills/blob/0da972636c85598bebfb3080cf7768d01b41cf99/blender-geometry-validation/SKILL.md"
+  },
+  {
+    "name": "bom",
+    "profiles": [
+      "parts"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "aklofas/kicad-happy",
+    "commit": "6b9767e19979cdef91631573753b1547efdbeab9",
+    "path": "skills/bom/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/bom/SKILL.md"
+  },
+  {
+    "name": "brainstorming",
+    "profiles": [
+      "start"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "obra/superpowers",
+    "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "path": "skills/brainstorming/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/brainstorming/SKILL.md"
+  },
+  {
+    "name": "browse",
+    "profiles": [
+      "web"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "garrytan/gstack",
+    "commit": "92d64a9e1135afac4ea2e9688a3d074e2de3dec6",
+    "path": "browse/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/garrytan/gstack/blob/92d64a9e1135afac4ea2e9688a3d074e2de3dec6/browse/SKILL.md"
+  },
+  {
+    "name": "browser",
+    "profiles": [
+      "web"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "",
+    "commit": "",
+    "path": "",
+    "identity": "宿主插件能力；从搭档实际客户端的插件目录确认，不猜包名。",
+    "url": ""
+  },
+  {
+    "name": "browser-qa",
+    "profiles": [
+      "web"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "affaan-m/everything-claude-code",
+    "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "path": "skills/browser-qa/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/affaan-m/everything-claude-code/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/browser-qa/SKILL.md"
+  },
+  {
+    "name": "codebase-onboarding",
+    "profiles": [
+      "start",
+      "firmware"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "affaan-m/everything-claude-code",
+    "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "path": "skills/codebase-onboarding/SKILL.md",
+    "identity": "条目正文与本机归一化 Git blob 匹配",
+    "url": "https://github.com/affaan-m/everything-claude-code/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/codebase-onboarding/SKILL.md"
+  },
+  {
+    "name": "computer-use",
+    "profiles": [
+      "easyeda",
+      "web"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "",
+    "commit": "",
+    "path": "",
+    "identity": "宿主插件能力；从搭档实际客户端的插件目录确认，不猜包名。",
+    "url": ""
+  },
+  {
+    "name": "context-save",
+    "profiles": [
+      "handoff"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "garrytan/gstack",
+    "commit": "92d64a9e1135afac4ea2e9688a3d074e2de3dec6",
+    "path": "context-save/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/garrytan/gstack/blob/92d64a9e1135afac4ea2e9688a3d074e2de3dec6/context-save/SKILL.md"
+  },
+  {
+    "name": "datasheets",
+    "profiles": [
+      "parts",
+      "sim"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "aklofas/kicad-happy",
+    "commit": "6b9767e19979cdef91631573753b1547efdbeab9",
+    "path": "skills/datasheets/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/datasheets/SKILL.md"
+  },
+  {
+    "name": "design-and-review-circuit",
+    "profiles": [
+      "kicad",
+      "sim",
+      "easyeda"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "Keitark/pcba-design-skills",
+    "commit": "d41e9996f052016727403236cf0f7476f8f23a1b",
+    "path": ".agents/skills/design-and-review-circuit/SKILL.md",
+    "identity": "条目正文与本机归一化 Git blob 匹配",
+    "url": "https://github.com/Keitark/pcba-design-skills/blob/d41e9996f052016727403236cf0f7476f8f23a1b/.agents/skills/design-and-review-circuit/SKILL.md"
+  },
+  {
+    "name": "design-html",
+    "profiles": [
+      "web"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "garrytan/gstack",
+    "commit": "92d64a9e1135afac4ea2e9688a3d074e2de3dec6",
+    "path": "design-html/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/garrytan/gstack/blob/92d64a9e1135afac4ea2e9688a3d074e2de3dec6/design-html/SKILL.md"
+  },
+  {
+    "name": "diagnosing-bugs",
+    "profiles": [
+      "bench",
+      "firmware"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "",
+    "commit": "",
+    "path": "",
+    "identity": "已见本地技能；未锁定同一公开上游。用原授权副本，或选本库同环节 bench-*。",
+    "url": ""
+  },
+  {
+    "name": "digikey",
+    "profiles": [
+      "parts"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "aklofas/kicad-happy",
+    "commit": "6b9767e19979cdef91631573753b1547efdbeab9",
+    "path": "skills/digikey/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/digikey/SKILL.md"
+  },
+  {
+    "name": "documents",
+    "profiles": [
+      "handoff"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "",
+    "commit": "",
+    "path": "",
+    "identity": "宿主插件能力；从搭档实际客户端的插件目录确认，不猜包名。",
+    "url": ""
+  },
+  {
+    "name": "easyeda-agent",
+    "profiles": [
+      "easyeda"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "zhoushoujianwork/easyeda-agent",
+    "commit": "72290fb8b502c098ec477e87365f7d1c8a45da79",
+    "path": ".agents/skills/easyeda-agent/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/zhoushoujianwork/easyeda-agent/blob/72290fb8b502c098ec477e87365f7d1c8a45da79/.agents/skills/easyeda-agent/SKILL.md"
+  },
+  {
+    "name": "easyeda-api",
+    "profiles": [
+      "easyeda-api"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "easyeda/easyeda-api-skill",
+    "commit": "de1d5fb769b6f240ba35c9bc4fbea5f7459ef627",
+    "path": "SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/easyeda/easyeda-api-skill/blob/de1d5fb769b6f240ba35c9bc4fbea5f7459ef627/SKILL.md"
+  },
+  {
+    "name": "easyeda-eprj3",
+    "profiles": [
+      "easyeda-file"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "easyeda/easyeda-eprj3-skill",
+    "commit": "acb1ed3a8c25cd4365cff95198885e46902b054d",
+    "path": "SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/easyeda/easyeda-eprj3-skill/blob/acb1ed3a8c25cd4365cff95198885e46902b054d/SKILL.md"
+  },
+  {
+    "name": "easyeda-pro-format-skill",
+    "profiles": [
+      "easyeda-file"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "easyeda/easyeda-pro-format-skill",
+    "commit": "3131a0f6506e8d8bb00a16d957af3d046dec97a7",
+    "path": "SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/easyeda/easyeda-pro-format-skill/blob/3131a0f6506e8d8bb00a16d957af3d046dec97a7/SKILL.md"
+  },
+  {
+    "name": "easyeda-repo-lookup",
+    "profiles": [
+      "easyeda"
+    ],
+    "evidence": "可选同源扩展；不当作历史使用证明",
+    "upstream": "zhoushoujianwork/easyeda-agent",
+    "commit": "72290fb8b502c098ec477e87365f7d1c8a45da79",
+    "path": ".agents/skills/easyeda-repo-lookup/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/zhoushoujianwork/easyeda-agent/blob/72290fb8b502c098ec477e87365f7d1c8a45da79/.agents/skills/easyeda-repo-lookup/SKILL.md"
+  },
+  {
+    "name": "easyeda-repo-maintain",
+    "profiles": [
+      "easyeda"
+    ],
+    "evidence": "可选同源扩展；不当作历史使用证明",
+    "upstream": "zhoushoujianwork/easyeda-agent",
+    "commit": "72290fb8b502c098ec477e87365f7d1c8a45da79",
+    "path": ".agents/skills/easyeda-repo-maintain/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/zhoushoujianwork/easyeda-agent/blob/72290fb8b502c098ec477e87365f7d1c8a45da79/.agents/skills/easyeda-repo-maintain/SKILL.md"
+  },
+  {
+    "name": "easyeda-schematic-net-fanout",
+    "profiles": [
+      "easyeda-api"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "easyeda/easyeda-enhanced-schematic-skill",
+    "commit": "0c4b9a0ad94d532923dee5c828a6efa7444f4506",
+    "path": "SKILL.md",
+    "identity": "条目正文与本机归一化 Git blob 匹配",
+    "url": "https://github.com/easyeda/easyeda-enhanced-schematic-skill/blob/0c4b9a0ad94d532923dee5c828a6efa7444f4506/SKILL.md"
+  },
+  {
+    "name": "editaplot",
+    "profiles": [
+      "data",
+      "handoff"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "hang-jin/editaplot",
+    "commit": "d93cd319c789d078da55acd75d120209b9288c83",
+    "path": "skill/editaplot/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/hang-jin/editaplot/blob/d93cd319c789d078da55acd75d120209b9288c83/skill/editaplot/SKILL.md"
+  },
+  {
+    "name": "element14",
+    "profiles": [
+      "parts"
+    ],
+    "evidence": "可选同源扩展；不当作历史使用证明",
+    "upstream": "aklofas/kicad-happy",
+    "commit": "6b9767e19979cdef91631573753b1547efdbeab9",
+    "path": "skills/element14/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/element14/SKILL.md"
+  },
+  {
+    "name": "emc",
+    "profiles": [
+      "kicad"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "aklofas/kicad-happy",
+    "commit": "6b9767e19979cdef91631573753b1547efdbeab9",
+    "path": "skills/emc/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/emc/SKILL.md"
+  },
+  {
+    "name": "frontend-design-direction",
+    "profiles": [
+      "web"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "affaan-m/everything-claude-code",
+    "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "path": "skills/frontend-design-direction/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/affaan-m/everything-claude-code/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/frontend-design-direction/SKILL.md"
+  },
+  {
+    "name": "GordenSuperPPTSkill",
+    "profiles": [
+      "handoff"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "GordenSun/GordenSuperPPTSkills",
+    "commit": "8c05583dab8334182b71738e8dfbbec5c56a1951",
+    "path": "GordenSuperPPTSkill/SKILL.md",
+    "identity": "条目正文与本机归一化 Git blob 匹配",
+    "url": "https://github.com/GordenSun/GordenSuperPPTSkills/blob/8c05583dab8334182b71738e8dfbbec5c56a1951/GordenSuperPPTSkill/SKILL.md"
+  },
+  {
+    "name": "humanizer-zh",
+    "profiles": [
+      "handoff"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "holygeek00/humanizer-zh-cn",
+    "commit": "401e372eeb1a91045d15ec21c2d13b9d0f7842ea",
+    "path": "SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/holygeek00/humanizer-zh-cn/blob/401e372eeb1a91045d15ec21c2d13b9d0f7842ea/SKILL.md"
+  },
+  {
+    "name": "imagegen",
+    "profiles": [
+      "handoff"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "",
+    "commit": "",
+    "path": "",
+    "identity": "宿主插件能力；从搭档实际客户端的插件目录确认，不猜包名。",
+    "url": ""
+  },
+  {
+    "name": "investigate-first",
+    "profiles": [
+      "bench"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "",
+    "commit": "",
+    "path": "",
+    "identity": "已见本地技能；未锁定同一公开上游。用原授权副本，或选本库同环节 bench-*。",
+    "url": ""
+  },
+  {
+    "name": "jlcpcb",
+    "profiles": [
+      "parts",
+      "kicad"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "aklofas/kicad-happy",
+    "commit": "6b9767e19979cdef91631573753b1547efdbeab9",
+    "path": "skills/jlcpcb/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/jlcpcb/SKILL.md"
+  },
+  {
+    "name": "kicad",
+    "profiles": [
+      "kicad"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "aklofas/kicad-happy",
+    "commit": "6b9767e19979cdef91631573753b1547efdbeab9",
+    "path": "skills/kicad/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/kicad/SKILL.md"
+  },
+  {
+    "name": "knowledge-ops",
+    "profiles": [
+      "start",
+      "handoff"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "affaan-m/everything-claude-code",
+    "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
+    "path": "skills/knowledge-ops/SKILL.md",
+    "identity": "条目正文与本机归一化 Git blob 匹配",
+    "url": "https://github.com/affaan-m/everything-claude-code/blob/4adeee6732a12d1540f49a4d50a38ce8c97f9a53/skills/knowledge-ops/SKILL.md"
+  },
+  {
+    "name": "landing-page-design",
+    "profiles": [
+      "web"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "",
+    "commit": "",
+    "path": "",
+    "identity": "已见本地技能；未锁定同一公开上游。用原授权副本，或选本库同环节 bench-*。",
+    "url": ""
+  },
+  {
+    "name": "lcsc",
+    "profiles": [
+      "parts"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "aklofas/kicad-happy",
+    "commit": "6b9767e19979cdef91631573753b1547efdbeab9",
+    "path": "skills/lcsc/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/lcsc/SKILL.md"
+  },
+  {
+    "name": "manage-pcba-program",
+    "profiles": [
+      "start"
+    ],
+    "evidence": "可选同源扩展；不当作历史使用证明",
+    "upstream": "Keitark/pcba-design-skills",
+    "commit": "d41e9996f052016727403236cf0f7476f8f23a1b",
+    "path": ".agents/skills/manage-pcba-program/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/Keitark/pcba-design-skills/blob/d41e9996f052016727403236cf0f7476f8f23a1b/.agents/skills/manage-pcba-program/SKILL.md"
+  },
+  {
+    "name": "mouser",
+    "profiles": [
+      "parts"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "aklofas/kicad-happy",
+    "commit": "6b9767e19979cdef91631573753b1547efdbeab9",
+    "path": "skills/mouser/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/mouser/SKILL.md"
+  },
+  {
+    "name": "operate-jlcpcb-order",
+    "profiles": [
+      "parts"
+    ],
+    "evidence": "可选同源扩展；不当作历史使用证明",
+    "upstream": "Keitark/pcba-design-skills",
+    "commit": "d41e9996f052016727403236cf0f7476f8f23a1b",
+    "path": ".agents/skills/operate-jlcpcb-order/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/Keitark/pcba-design-skills/blob/d41e9996f052016727403236cf0f7476f8f23a1b/.agents/skills/operate-jlcpcb-order/SKILL.md"
+  },
+  {
+    "name": "pcb-layout-review",
+    "profiles": [
+      "kicad"
+    ],
+    "evidence": "可选同源扩展；不当作历史使用证明",
+    "upstream": "Keitark/pcba-design-skills",
+    "commit": "d41e9996f052016727403236cf0f7476f8f23a1b",
+    "path": ".agents/skills/pcb-layout-review/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/Keitark/pcba-design-skills/blob/d41e9996f052016727403236cf0f7476f8f23a1b/.agents/skills/pcb-layout-review/SKILL.md"
+  },
+  {
+    "name": "pcbway",
+    "profiles": [
+      "parts"
+    ],
+    "evidence": "可选同源扩展；不当作历史使用证明",
+    "upstream": "aklofas/kicad-happy",
+    "commit": "6b9767e19979cdef91631573753b1547efdbeab9",
+    "path": "skills/pcbway/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/pcbway/SKILL.md"
+  },
+  {
+    "name": "plan-electronic-product",
+    "profiles": [
+      "start"
+    ],
+    "evidence": "可选同源扩展；不当作历史使用证明",
+    "upstream": "Keitark/pcba-design-skills",
+    "commit": "d41e9996f052016727403236cf0f7476f8f23a1b",
+    "path": ".agents/skills/plan-electronic-product/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/Keitark/pcba-design-skills/blob/d41e9996f052016727403236cf0f7476f8f23a1b/.agents/skills/plan-electronic-product/SKILL.md"
+  },
+  {
+    "name": "presentations",
+    "profiles": [
+      "handoff"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "",
+    "commit": "",
+    "path": "",
+    "identity": "宿主插件能力；从搭档实际客户端的插件目录确认，不猜包名。",
+    "url": ""
+  },
+  {
+    "name": "qualify-pcba-sourcing",
+    "profiles": [
+      "parts"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "Keitark/pcba-design-skills",
+    "commit": "d41e9996f052016727403236cf0f7476f8f23a1b",
+    "path": ".agents/skills/qualify-pcba-sourcing/SKILL.md",
+    "identity": "条目正文与本机归一化 Git blob 匹配",
+    "url": "https://github.com/Keitark/pcba-design-skills/blob/d41e9996f052016727403236cf0f7476f8f23a1b/.agents/skills/qualify-pcba-sourcing/SKILL.md"
+  },
+  {
+    "name": "release-pcba-fabrication",
+    "profiles": [
+      "kicad",
+      "parts"
+    ],
+    "evidence": "可选同源扩展；不当作历史使用证明",
+    "upstream": "Keitark/pcba-design-skills",
+    "commit": "d41e9996f052016727403236cf0f7476f8f23a1b",
+    "path": ".agents/skills/release-pcba-fabrication/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/Keitark/pcba-design-skills/blob/d41e9996f052016727403236cf0f7476f8f23a1b/.agents/skills/release-pcba-fabrication/SKILL.md"
+  },
+  {
+    "name": "schematic-humanizer",
+    "profiles": [
+      "kicad",
+      "easyeda"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "Keitark/pcba-design-skills",
+    "commit": "d41e9996f052016727403236cf0f7476f8f23a1b",
+    "path": ".agents/skills/schematic-humanizer/SKILL.md",
+    "identity": "条目正文与本机归一化 Git blob 匹配",
+    "url": "https://github.com/Keitark/pcba-design-skills/blob/d41e9996f052016727403236cf0f7476f8f23a1b/.agents/skills/schematic-humanizer/SKILL.md"
+  },
+  {
+    "name": "sites",
+    "profiles": [
+      "web"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "",
+    "commit": "",
+    "path": "",
+    "identity": "宿主插件能力；从搭档实际客户端的插件目录确认，不猜包名。",
+    "url": ""
+  },
+  {
+    "name": "spice",
+    "profiles": [
+      "sim"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "aklofas/kicad-happy",
+    "commit": "6b9767e19979cdef91631573753b1547efdbeab9",
+    "path": "skills/spice/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/aklofas/kicad-happy/blob/6b9767e19979cdef91631573753b1547efdbeab9/skills/spice/SKILL.md"
+  },
+  {
+    "name": "story-to-native-slides",
+    "profiles": [
+      "handoff"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "",
+    "commit": "",
+    "path": "",
+    "identity": "已见本地技能；未锁定同一公开上游。用原授权副本，或选本库同环节 bench-*。",
+    "url": ""
+  },
+  {
+    "name": "systematic-debugging",
+    "profiles": [
+      "bench",
+      "firmware"
+    ],
+    "evidence": "历史调用记录包含对该 Skill 的读取；不代表其所有步骤都跑过",
+    "upstream": "obra/superpowers",
+    "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+    "path": "skills/systematic-debugging/SKILL.md",
+    "identity": "锁定可取的对应上游；不等于旧机内容逐字相同",
+    "url": "https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/SKILL.md"
+  }
+]
