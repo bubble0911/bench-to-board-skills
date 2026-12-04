@@ -1,0 +1,9 @@
+* SYNTHETIC teaching fixture only; ideal components. LTspice batch or other AC SPICE.
+Vtest in 0 AC 1
+Rsource in out 1k
+Cload out 0 1u
+.ac dec 100 10 10k
+.meas ac vin_mag FIND mag(V(in)) AT=159.154943
+.meas ac vout_mag FIND mag(V(out)) AT=159.154943
+* At fc expect magnitude ~0.707 V for 1 V AC input. Changing AC 1 to AC 0 must invalidate the test.
+.end

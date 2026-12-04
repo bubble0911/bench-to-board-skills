@@ -1,0 +1,5 @@
+evidence_type,state,entry_condition,action,observable,on_failure
+TEACHING,MATCH,输出状态已判明,局部直流匹配,端子与驱动的稳定差值,不闭合Force
+TEACHING,ACQUIRE,匹配和切换均成功,同窗采集V和I,点号及首尾时标,可恢复超时先断驱动再按预算重试
+TEACHING,CUT,有有效块或明确失败,断驱动,独立返回状态,状态未知时禁止继续
+TEACHING,REPORT,已得到本点真实终态,写入真实数据层或失败状态,同一run_id,不把空样本写0欧姆

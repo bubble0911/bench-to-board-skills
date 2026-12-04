@@ -1,0 +1,4 @@
+evidence_type,candidate,state,load,stimulus,measure,reject_if,noncoverage
+SIMULATION_PLAN,baseline,正常闭环,代表R串L,端子小信号正弦,分别记录命令与V和I实幅,未施加有效激励/测量窗不足,硬件绝对精度
+SIMULATION_PLAN,variant,cold_arm,高OCV与低阻,零交流命令并切反馈,首次连接的电流与保护顺序,状态未匹配却接Force,真实连接器及切断延时
+SIMULATION_PLAN,variant,4S_top,带偏置的四节串包,只扰动一节并遍历,增益和串扰矩阵非对角元素,模型共模超界或错误抽头同激励,PCB金属及BMS动态

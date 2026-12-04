@@ -1,0 +1,9 @@
+run,event,point,attempt
+demo,BEGIN,,
+demo,TRY,1,1
+demo,RETRYABLE,1,1
+demo,TRY,1,2
+demo,POINT_OK,1,2
+demo,TRY,2,1
+demo,POINT_OK,2,1
+demo,END_OK,,

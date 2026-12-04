@@ -1,0 +1,4 @@
+sku,demand,moq,order_step,base,tiers,stock,currency
+TEACH-R,7,10,5,zero,1:0.10;20:0.08,100,CNY
+TEACH-R,8,10,5,zero,1:0.10;20:0.08,100,CNY
+TEACH-J,3,5,4,moq,1:2.10;9:1.80,12,CNY

@@ -1,0 +1,6 @@
+evidence_type,layer,input,reference,output_label,acceptance
+TEACHING,DC,原始码与板状态,受控直流源和万用表,OCV或激励端DC,跨工作区斜率/零点加独立零点
+TEACHING,raw_ac,同窗V与I复数,无,Zraw_ohm,实频和相位约定可复核
+TEACHING,instrument,原始阻抗,在同频同夹具表征的R或RC,Zinst_ohm,未参与标定的标准件与不确定度
+TEACHING,empirical,已知仪器层版本的完整谱,排除坏批次后的历史参考,Zemp_ohm,按电芯留出而非按点切分
+TEACHING,display,任一显式数据层,只为看形状的平移,display_only,禁止覆盖原始或绝对标定

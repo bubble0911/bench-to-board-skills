@@ -1,0 +1,3 @@
+evidence_type,ref_part_package,physical_land,pin_role,sheet_signal,default_or_unpowered,second_check
+TEACHING,U-example_exact_suffix,EP,核实散热片电位,不能按惯例接地,断电时对壳体的电流路径,原厂封装底视图对照焊盘编号
+TEACHING,J-example_mating_view,4,Force或Sense按实物定义,核对对应插头与测点,空接通道不可误激励,线束导通及接口箭头

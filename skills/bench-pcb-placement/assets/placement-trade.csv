@@ -1,0 +1,3 @@
+evidence_type,option,critical_loop,reference,assembly,short_escape_test,decision
+TEACHING,A,旁路距供电脚近但回地共用长颈,待实填,可装,回路面积较大,先移动地孔再比
+TEACHING,B,旁路与返回孔成局部回路,相邻整面,插头无干涉,分流四端各自能出脚,带到原生布局核对

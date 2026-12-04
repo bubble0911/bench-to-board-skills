@@ -1,0 +1,3 @@
+evidence_type,net,force_or_sense,from,to,reference,watch,verify
+TEACHING,KS_MINUS,Sense,分流规定的感测焊盘,差分放大器负端,附近实际铜,不可共用力端过孔,重填加局部铜图及原生连通
+TEACHING,USB_DATA,快速沿数字,同名焊盘局部汇合,收发器,相邻完整参考,换层参考和stub,板厂叠层下差分几何与去回路径

@@ -1,0 +1,3 @@
+evidence_type,operator_action,expected_observable,evidence_method,negative_case,exit_condition
+TEACHING,无电脑接电后按开始,灯从待机变采集中且有运行编号,按键状态回放及带板操作,上次主机仍在线,不让旧主机误停新任务
+TEACHING,本地完成后从手机读回,同一轮只出现一次且温度有来源,目标手机断线重连并比较导出,手机只配对没订阅,不能显示已收完整

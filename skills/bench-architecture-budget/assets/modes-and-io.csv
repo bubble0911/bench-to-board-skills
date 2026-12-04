@@ -1,0 +1,4 @@
+evidence_type,mode,force_topology,independent_observables,shared_resource,conflict_to_test
+TEACHING,单独散芯或部分占用,每个启用通道独立偏置与电流路径,V和I每路,同频时钟与波形命令,未接通道是否悬浮误判或被误驱动
+TEACHING,串联电池包,仅整包Force一处注流,各节差分电压和整包电流,同步采样触发,顶节共模及P负端与B0偏移
+TEACHING,仅维护,驱动断开,板号版本与受保护区,USB与调试入口,下载绑带和复位默认态

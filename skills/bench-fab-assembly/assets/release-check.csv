@@ -1,0 +1,4 @@
+evidence_type,stage,expected,observed,consequence,next_owner
+TEACHING,Gerber和钻孔,热焊盘过孔设计为填孔盖帽,订单仅写普通塞油,可能吸锡不可视作同工艺,制造负责人核实工艺再放行
+TEACHING,SMT配料,底面器件旋转与Pin1一致,待旋转预览,方向反会导致返修,装配负责人读方向图
+TEACHING,机外清单,有矩形连接器及互配插头,仅买到板端座,能贴好但无法测,采购补线束
